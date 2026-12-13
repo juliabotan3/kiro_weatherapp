@@ -83,6 +83,20 @@ class PrevisaoViewModelTest {
     }
 
     @Test
+    fun `sem localizacao atual usa Sao Paulo como lugar padrao`() = runTest(despacho.scheduler) {
+        val repositorio = RepositorioFalso()
+        val vm = PrevisaoViewModel(repositorio, localizacaoNula, BuscaFalsa(ResultadoBuscaLugar.Falha))
+
+        vm.carregar()
+        advanceUntilIdle()
+
+        assertEquals(listOf(PrevisaoViewModel.LUGAR_PADRAO), repositorio.lugaresConsultados)
+        val estado = vm.estado.value as EstadoPrevisao.Pronto
+        assertEquals("São Paulo", estado.previsao.lugar.nome)
+        assertEquals("SP, Brasil", estado.previsao.lugar.detalhe)
+    }
+
+    @Test
     fun `busca sem resultados mostra mensagem com o termo`() = runTest(despacho.scheduler) {
         val vm = PrevisaoViewModel(RepositorioFalso(), localizacaoNula, BuscaFalsa(ResultadoBuscaLugar.Sucesso(emptyList())))
 

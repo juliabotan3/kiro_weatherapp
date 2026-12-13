@@ -23,12 +23,13 @@ import com.example.previsaotempo.dados.RepositorioPrevisaoPadrao
 import com.example.previsaotempo.localizacao.ProvedorLocalizacaoAndroid
 import com.example.previsaotempo.ui.PrevisaoScreen
 import com.example.previsaotempo.ui.PrevisaoViewModel
+import com.example.previsaotempo.ui.TemaPrevisao
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            TemaPrevisao {
                 Surface { TelaPrevisaoRaiz() }
             }
         }

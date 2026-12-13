@@ -2,9 +2,11 @@
 
 App Android que mostra a previsão do tempo com dados da Open-Meteo. O app só consulta dados e não cria compromissos nem envia informações pessoais além das coordenadas do lugar consultado.
 
+![Tela principal do app com a previsão de Localização atual](docs/tela-principal.png)
+
 ## Resumo da aplicação
 
-- **Previsão da localização atual**: ao abrir, o app pede permissão de localização aproximada e mostra a previsão do lugar onde o aparelho está.
+- **Previsão da localização atual**: ao abrir, o app pede permissão de localização aproximada e mostra a previsão do lugar onde o aparelho está. Se o GPS, a rede ou a permissão não fornecerem a posição, o app mostra São Paulo, SP, como padrão.
 - **Busca de cidade**: o campo "Buscar cidade" procura cidades pelo nome (em português). Ao tocar em um resultado, a previsão dessa cidade é exibida. "Usar localização atual" volta para o lugar do aparelho.
 - **Conteúdo da previsão**: temperatura e condição atual, chance de chuva e volume em milímetros, horas restantes do dia e a previsão para 16 dias, começando hoje.
 - **Atualização**: o texto "Atualizado em" no topo informa quando os dados foram obtidos pela Open-Meteo.

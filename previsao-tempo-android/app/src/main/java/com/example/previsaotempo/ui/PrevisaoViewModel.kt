@@ -28,9 +28,6 @@ sealed interface EstadoPrevisao {
     ) : EstadoPrevisao
 
     data class Erro(val erro: ErroPrevisao) : EstadoPrevisao
-
-    /** Localização indisponível: a tela de permissão fica na unidade busca-permissao. */
-    data object SemLocalizacao : EstadoPrevisao
 }
 
 /** Estado da caixa de busca de cidades. [resultados] ocupa a área da previsão enquanto houver itens. */
@@ -66,8 +63,8 @@ class PrevisaoViewModel(
         consulta?.cancel()
         _estado.value = EstadoPrevisao.Carregando
         consulta = viewModelScope.launch {
-            val lugar = withTimeoutOrNull(TEMPO_LOCALIZACAO_MS) { localizacao.localizacaoAtual() }
-            _estado.value = if (lugar == null) EstadoPrevisao.SemLocalizacao else obter(lugar)
+            val lugar = withTimeoutOrNull(TEMPO_LOCALIZACAO_MS) { localizacao.localizacaoAtual() } ?: LUGAR_PADRAO
+            _estado.value = obter(lugar)
         }
     }
 
@@ -129,5 +126,13 @@ class PrevisaoViewModel(
 
     companion object {
         const val TEMPO_LOCALIZACAO_MS = 30_000L
+
+        /** Usado quando o GPS, a rede ou a permissão de localização não fornecem uma posição. */
+        val LUGAR_PADRAO = Lugar(
+            nome = "São Paulo",
+            latitude = -23.5505,
+            longitude = -46.6333,
+            detalhe = "SP, Brasil",
+        )
     }
 }
