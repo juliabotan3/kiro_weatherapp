@@ -1,6 +1,6 @@
 # kiro_weatherapp
 
-## Relatório de Julia Botan sobre a experiência com KIRO
+## Relatório de Julia Botan sobre a experiência com KIRO neste projeto
 
 Como havia sido dito que poderíamos fazer um projeto diferente do que a API de transferências, optei por fazer um projeto de aplicativo mobile, dado que tenho mais conhecimento desta stack e conseguiria ter mais senso crítico para as decisões e avaliação do código fonte gerado.
 
