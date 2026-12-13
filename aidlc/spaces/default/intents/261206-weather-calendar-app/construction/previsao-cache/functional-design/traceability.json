@@ -1,0 +1,254 @@
+{
+  "stage": "functional-design",
+  "unit": "previsao-cache",
+  "upstream_ids": [
+    "FR1",
+    "FR1.1",
+    "FR1.2",
+    "FR1.3",
+    "FR3.1",
+    "FR3.2",
+    "FR3.3",
+    "FR3.4",
+    "FR3.5",
+    "FR4",
+    "FR4.1",
+    "FR4.2",
+    "FR4.3",
+    "FR4.4",
+    "FR4.5",
+    "FR4.6",
+    "FR5",
+    "FR5.1",
+    "FR5.2",
+    "NFR4",
+    "NFR5",
+    "US1.1",
+    "US2.1",
+    "US3.1",
+    "US4.1",
+    "US6.1",
+    "US7.1",
+    "US14.1"
+  ],
+  "rules": [
+    {
+      "id": "R1",
+      "covers": [
+        "FR4.2"
+      ]
+    },
+    {
+      "id": "R2",
+      "covers": [
+        "FR4.3",
+        "FR4.6"
+      ]
+    },
+    {
+      "id": "R3",
+      "covers": [
+        "FR4.6",
+        "FR4.5"
+      ]
+    },
+    {
+      "id": "R4",
+      "covers": [
+        "FR4.5"
+      ]
+    },
+    {
+      "id": "R5",
+      "covers": [
+        "FR4.4"
+      ]
+    },
+    {
+      "id": "R6",
+      "covers": [
+        "FR5.1"
+      ]
+    },
+    {
+      "id": "R7",
+      "covers": [
+        "FR5.2"
+      ]
+    },
+    {
+      "id": "R8",
+      "covers": [
+        "FR3.3"
+      ]
+    },
+    {
+      "id": "R9",
+      "covers": [
+        "FR3.5"
+      ]
+    },
+    {
+      "id": "R10",
+      "covers": [
+        "NFR5"
+      ]
+    },
+    {
+      "id": "R11",
+      "covers": [
+        "NFR4"
+      ]
+    },
+    {
+      "id": "R12",
+      "covers": [
+        "FR3.1",
+        "FR3.2",
+        "FR3.4"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "FR1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR1.3",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR3.4",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR3.3",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR3.5",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR4",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR4.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR4.3",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR4.4",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR4.5",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR4.6",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR5",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "US1.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "US2.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "US3.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "US4.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "US6.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "US7.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    },
+    {
+      "id": "US14.1",
+      "status": "OK",
+      "target": "functional-spec.md"
+    }
+  ]
+}
