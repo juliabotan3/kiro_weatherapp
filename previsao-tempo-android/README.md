@@ -1,43 +1,90 @@
 # Previsão do Tempo (Android)
 
-App Android somente consultivo que mostra a previsão do tempo da localização atual, com dados da Open-Meteo. Cache local de 24 horas. Código em Kotlin e Jetpack Compose.
+App Android que mostra a previsão do tempo com dados da Open-Meteo. O app só consulta dados e não cria compromissos nem envia informações pessoais além das coordenadas do lugar consultado.
 
-## Requisitos
+## Resumo da aplicação
 
-- JDK 17 (o Android Gradle Plugin 8.5 não roda em JDK 14). O JDK 17 que vem com o Android Studio também serve.
-- Android SDK com a plataforma Android 34 instalada.
-- `ANDROID_HOME` apontando para o SDK, ou `sdk.dir` no `local.properties`.
+- **Previsão da localização atual**: ao abrir, o app pede permissão de localização aproximada e mostra a previsão do lugar onde o aparelho está.
+- **Busca de cidade**: o campo "Buscar cidade" procura cidades pelo nome (em português). Ao tocar em um resultado, a previsão dessa cidade é exibida. "Usar localização atual" volta para o lugar do aparelho.
+- **Conteúdo da previsão**: temperatura e condição atual, chance de chuva e volume em milímetros, horas restantes do dia e a previsão para 16 dias, começando hoje.
+- **Atualização**: o texto "Atualizado em" no topo informa quando os dados foram obtidos pela Open-Meteo.
+- **Cache de 24 horas**: a última previsão de cada lugar fica salva no aparelho, com limite de 5 MB por registro.
+- **Regras de consulta**:
+  - Resposta da rede em até 3 segundos: a previsão é exibida e o cache é atualizado.
+  - Mais de 3 segundos com cache válido: o cache é exibido com a data de atualização.
+  - Sem conexão com cache válido: o cache é exibido sem as horas, só com os dias.
+  - Sem conexão e sem cache válido: o app mostra a mensagem de erro e o botão "Tentar novamente".
 
-Exemplo no macOS com o JBR do Android Studio:
+### Fora desta versão
+
+- Integração com a Google Agenda (OAuth).
+- Tela de permissão negada com alternativa de busca manual. Hoje, sem permissão, o app pede para buscar uma cidade.
+- Logs de erro e monitoramento.
+
+## Requisitos para executar
+
+| Item | Versão ou detalhe |
+|---|---|
+| JDK | 17 (o Android Gradle Plugin 8.5 não roda em JDK 14) |
+| Android SDK | Plataforma Android 34 instalada |
+| Dispositivo ou emulador | Android 12 (API 31) ou superior |
+| Conexão | Internet para consultar a Open-Meteo |
+| Localização | GPS ou rede ativados no aparelho, para a previsão da localização atual |
+
+O projeto usa Gradle 8.9 pelo wrapper incluído (`./gradlew`), então não é preciso instalar o Gradle separadamente.
+
+### Configuração do ambiente
+
+1. Instale o Android Studio, que já traz um JDK 17 (no macOS, em `/Applications/Android Studio.app/Contents/jbr/Contents/Home`).
+2. Defina as variáveis de ambiente, ou use o `local.properties`:
 
 ```bash
 export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
 ```
 
-## Comandos
+3. Se preferir o `local.properties`, crie o arquivo na raiz do projeto:
+
+```properties
+sdk.dir=/Users/seu-usuario/Library/Android/sdk
+```
+
+## Como executar
+
+Na raiz do projeto:
 
 ```bash
-./gradlew test            # testes unitários na JVM
+./gradlew test            # testes unitários na JVM (30 testes)
 ./gradlew assembleDebug   # gera app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Comportamento do cache
+Para instalar em um aparelho com depuração USB autorizada:
 
-- Resposta da rede em até 3 s: mostra a previsão e grava no DataStore por lugar.
-- Passou de 3 s ou sem rede, com cache válido (até 24 h): mostra o cache. Sem rede, esconde as horas. Passando de 3 s, mantém as horas e mostra "Atualizado em".
-- Sem cache válido: mostra a mensagem de erro correspondente.
-- Cada registro de cache tem limite de 5 MB.
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
 
-## Estrutura
+Também é possível abrir o projeto no Android Studio e usar o botão Run.
 
-- `dominio/`: modelos, regra de validade do cache e interface `RepositorioPrevisao`.
-- `dados/`: cliente Open-Meteo, conversão da resposta, cache em DataStore e implementação do repositório.
-- `localizacao/`: localização atual do aparelho.
-- `ui/`: ViewModel, estados e telas Compose.
+## Estrutura do código
+
+- `dominio/`: modelos (`Lugar`, `Previsao`), regra de validade do cache, interfaces `RepositorioPrevisao` e `BuscaLugar`.
+- `dados/`: cliente da previsão (Open-Meteo), cliente de geocodificação, conversão das respostas, cache em DataStore e implementação do repositório com as regras de 3 segundos e 24 horas.
+- `localizacao/`: localização atual pelo Google Play Services (Fused Location).
+- `ui/`: ViewModel, estados da tela e telas em Jetpack Compose.
+
+## Testes
+
+- `ValidadeCacheTest`: prazo de 24 horas.
+- `RespostaOpenMeteoTest`: conversão da resposta da previsão.
+- `RepositorioPrevisaoPadraoTest`: sucesso, timeout, sem conexão, cache expirado, erro do servidor e corpo inválido.
+- `ClienteOpenMeteoTest`: montagem da URL da previsão.
+- `GeocodificacaoOpenMeteoTest`: conversão e URL da busca de cidades.
+- `PrevisaoViewModelTest`: termo curto, busca sem resultados, escolha de cidade e falha da busca.
 
 ## Pendências
 
-- Busca de lugar e tela de permissão negada: unidade `busca-permissao`, ainda não implementada.
-- ktlint e detekt (definidos no `team.md`): ainda não configurados.
-- Cobertura de 80% de linhas: não medida ainda.
+- Permissão negada: tela própria com alternativa, prevista na unidade `busca-permissao`.
+- ktlint e detekt, definidos no `team.md`, ainda não estão configurados.
+- Cobertura de 80% das linhas, ainda não medida.
+- Tempo máximo de resposta para os NFRs de desempenho, ainda não definido.
